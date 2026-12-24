@@ -1,0 +1,101 @@
+:root{--red:#a83c4b;--deep:#27332d;--gold:#b99554;--cream:#fff;--green:#456653}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#303a35;background:#fff;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.42;background-image:radial-gradient(#d9e5dc 1px,transparent 1.5px),radial-gradient(#eadfc9 1px,transparent 1.5px);background-size:85px 85px,125px 125px;background-position:0 0,35px 45px;animation:snow 18s linear infinite}
+@keyframes snow{to{background-position:0 300px,35px 345px}}
+.screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 18px;position:relative}
+.panel{width:min(760px,100%);text-align:center;padding:clamp(25px,6vw,54px);border:1px solid #e8e4dc;border-radius:24px;background:#ffffffed;box-shadow:0 14px 45px #28352b0d}
+.kicker{letter-spacing:.16em;text-transform:uppercase;color:#9b8154;font:600 11px Arial,sans-serif}
+h1,h2{font-weight:500;color:#34463b;letter-spacing:-.045em;text-shadow:none}
+h1{font-size:clamp(2.25rem,8vw,4.1rem);margin:14px 0}
+h2{font-size:clamp(1.9rem,6vw,2.8rem);margin:12px 0 20px}
+p{font-size:clamp(1rem,2.8vw,1.13rem);line-height:1.8;color:#59635c}
+button{font:600 14px Arial,sans-serif;letter-spacing:.02em;border:1px solid #d9c9a8;border-radius:999px;padding:14px 25px;background:#f8f5ee;color:#465548;cursor:pointer;box-shadow:none;transition:background .2s,border-color .2s}
+button:hover{background:#f0eadc;border-color:#bda574}
+button:disabled{opacity:.5;cursor:not-allowed}
+.heart-wrap{margin:30px auto 20px;width:190px;height:190px;display:grid;place-items:center;position:relative;cursor:pointer;user-select:none;touch-action:manipulation}
+.heart{font-size:145px;line-height:1;filter:drop-shadow(0 4px 12px #c58b8b35);transition:filter .2s;position:relative;z-index:1}
+.tree{position:absolute;z-index:2;font-size:65px;top:60px;left:62px}
+.progress{height:7px;background:#edf0eb;border-radius:20px;overflow:hidden;max-width:280px;margin:18px auto}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#a8bba8,#c6a86d);transition:width .12s}
+.hint{font:13px Arial,sans-serif;color:#818a80}
+.hidden{display:none!important}
+main{position:relative}
+.section{min-height:100svh;padding:60px 18px;display:flex;align-items:center;justify-content:center}
+.photo-placeholder{width:min(340px,100%);height:210px;margin:24px auto;border:1px dashed #d8d6ce;border-radius:18px;display:grid;place-items:center;background:#fafaf8;color:#858b83;font:13px Arial,sans-serif;padding:20px}
+.divider{color:#b49a68;font-size:20px;letter-spacing:.35em;margin:22px}
+.quiz-card{max-width:650px;margin:auto}
+.answers{display:grid;gap:12px;margin:25px auto;max-width:480px}
+.answers button{background:#faf9f6;color:#465548;text-align:left;border:1px solid #e7e2d8;border-radius:13px;box-shadow:none}
+.answers button:hover{background:#f1eee6}
+.feedback{min-height:28px;color:#8b7956;font:13px Arial,sans-serif}
+.final-heart{font-size:60px}
+footer{padding:24px;text-align:center;color:#92978f;font:12px Arial,sans-serif}
+@media(max-width:480px){.panel{padding:28px 20px}.heart-wrap{transform:scale(.9)}}
+
+/* Animaciones navideñas adicionales */
+.panel{animation:panelIn .85s cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+h1{animation:titleIn 1s .15s both}
+@keyframes titleIn{from{opacity:0;letter-spacing:.12em}to{opacity:1;letter-spacing:-.045em}}
+.heart-wrap{animation:heartFloat 3s ease-in-out infinite}
+@keyframes heartFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.035)}}
+.heart{animation:heartGlow 2.2s ease-in-out infinite alternate}
+@keyframes heartGlow{from{filter:drop-shadow(0 3px 8px #d5a2a255)}to{filter:drop-shadow(0 5px 20px #d5a2a2aa)}}
+.photo{display:block;width:min(100%,520px);max-height:440px;object-fit:cover;margin:24px auto;border-radius:18px;box-shadow:0 12px 35px #25352b20;animation:photoIn 1s both}
+@keyframes photoIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.answers button{animation:answerIn .45s both}
+.answers button:nth-child(2){animation-delay:.08s}.answers button:nth-child(3){animation-delay:.16s}
+@keyframes answerIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+button:active{transform:scale(.97)}
+.confetti{position:fixed;top:-12px;z-index:20;pointer-events:none;font-size:18px;animation:confettiFall linear forwards}
+@keyframes confettiFall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+.section{animation:sectionFade .65s ease both}
+@keyframes sectionFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+
+/* Brillos y nieve suave */
+body:after{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.22;
+ background:radial-gradient(circle at 12% 22%,#fff 0 1px,transparent 2px),
+            radial-gradient(circle at 78% 16%,#d8bd83 0 1px,transparent 2px),
+            radial-gradient(circle at 88% 72%,#fff 0 1px,transparent 2px),
+            radial-gradient(circle at 24% 84%,#d8bd83 0 1px,transparent 2px);
+ background-size:190px 190px,230px 230px,170px 170px,260px 260px;
+ animation:twinkle 5s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.10;transform:translateY(0)}to{opacity:.32;transform:translateY(-8px)}}
+.music-toggle{
+ position:fixed;right:16px;top:16px;z-index:30;width:58px;height:58px;padding:7px;
+ border:1px solid #d9c9a8;border-radius:50%;background:#fffdf8ed;
+ box-shadow:0 5px 18px #28352b22;display:grid;place-items:center;
+ backdrop-filter:blur(8px);overflow:visible
+}
+.vinyl{width:42px;height:42px;border-radius:50%;display:block;position:relative;
+ background:repeating-radial-gradient(circle,#222 0 2px,#353535 2.5px 3.5px,#171717 4px 5px);
+ box-shadow:0 2px 5px #0005;animation:vinyl-spin 2.4s linear infinite;animation-play-state:paused}
+.vinyl:before{content:"";position:absolute;inset:3px;border:1px solid #777;border-radius:50%}
+.vinyl-label{position:absolute;width:13px;height:13px;left:50%;top:50%;transform:translate(-50%,-50%);
+ border-radius:50%;background:radial-gradient(circle,#f7e6b6 0 2px,#a43e3e 2.5px 100%);border:1px solid #e5c98d}
+.music-toggle.playing .vinyl{animation-play-state:running}
+.music-notes{position:absolute;inset:-8px;pointer-events:none;opacity:0}
+.music-toggle.playing .music-notes{opacity:1}
+.music-notes i{position:absolute;color:#b58a42;font-style:normal;font-size:17px;
+ animation:note-float 1.8s ease-in-out infinite;opacity:0}
+.music-notes i:nth-child(1){left:-7px;top:4px}
+.music-notes i:nth-child(2){right:-7px;top:0;animation-delay:.55s}
+.music-notes i:nth-child(3){right:0;bottom:-8px;animation-delay:1.05s}
+@keyframes vinyl-spin{to{transform:rotate(360deg)}}
+@keyframes note-float{0%{transform:translateY(7px) scale(.7);opacity:0}
+ 25%{opacity:1}100%{transform:translateY(-19px) scale(1.15);opacity:0}}
+.music-toggle.playing{background:#f5efe1;border-color:#b99554}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+
+/* Accesibilidad: foco visible al navegar con teclado */
+button:focus-visible, .heart-wrap:focus-visible {
+  outline: 3px solid #b99554;
+  outline-offset: 4px;
+}
